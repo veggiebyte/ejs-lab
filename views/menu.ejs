@@ -6,17 +6,14 @@
   <title>Menu</title>
 </head>
 <body>
-  <nav>
-    <a href="/">Home</a>
-    <a href="/menu">Full Menu</a>
-  </nav>
+  <%- include('./partials/nav') %>
   
   <h1>Full Menu</h1>
   
   <h2>Mains</h2>
   <% menu.forEach(item => { %>
     <% if (item.category === 'mains') { %>
-      <h3><%= item.name %></h3>
+      <h3><%= item.name %> <% if (item.rating === 5) { %>⭐<% } %></h3>
       <p>Price: $<%= item.price %></p>
       <p>Rating: <%= item.rating %> stars</p>
       <p><%= item.details %></p>
@@ -27,7 +24,7 @@
   <h2>Desserts</h2>
   <% menu.forEach(item => { %>
     <% if (item.category === 'desserts') { %>
-      <h3><%= item.name %></h3>
+      <h3><%= item.name %> <% if (item.rating === 5) { %>⭐<% } %></h3>
       <p>Price: $<%= item.price %></p>
       <p>Rating: <%= item.rating %> stars</p>
       <p><%= item.details %></p>
@@ -38,7 +35,7 @@
   <h2>Sides</h2>
   <% menu.forEach(item => { %>
     <% if (item.category === 'sides') { %>
-      <h3><%= item.name %></h3>
+      <h3><%= item.name %> <% if (item.rating === 5) { %>⭐<% } %></h3>
       <p>Price: $<%= item.price %></p>
       <p>Rating: <%= item.rating %> stars</p>
       <p><%= item.details %></p>
